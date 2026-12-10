@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Dimensions, StyleSheet, Text, View } from 'react-native';
-import Carousel from 'react-native-reanimated-carousel';
+import { Carousel } from 'react-native-reanimated-carousel';
 import { Ionicons } from '@expo/vector-icons';
 import { PosterCard } from './PosterCard';
 import { formatRating } from '../utils/formatters';
@@ -11,7 +11,7 @@ const POSTER_WIDTH = 280;
 const POSTER_HEIGHT = 400;
 
 /**
- * Carrusel principal usando la librería react-native-reanimated-carousel.
+ * Carrusel principal usando la librería react-native-reanimated-carousel (v5).
  * Aplica efecto parallax al deslizar, resalta el póster activo,
  * muestra un indicador visual mientras el usuario interactúa con él
  * y presenta título + puntuación de la película enfocada.
@@ -29,6 +29,7 @@ export function FeaturedCarousel({ movies, onActiveIndexChange }) {
 
   const handleSnapToItem = (index) => {
     setActiveIndex(index);
+    setIsDragging(false);
     if (typeof onActiveIndexChange === 'function') {
       onActiveIndexChange(index);
     }
@@ -38,18 +39,16 @@ export function FeaturedCarousel({ movies, onActiveIndexChange }) {
     <View style={styles.container}>
       <Carousel
         loop
-        width={WINDOW_WIDTH}
-        height={CAROUSEL_HEIGHT}
+        style={{ width: WINDOW_WIDTH, height: CAROUSEL_HEIGHT }}
         data={movies}
-        mode="parallax"
-        modeConfig={{
-          parallaxScrollingScale: 0.92,
-          parallaxScrollingOffset: 75,
-          parallaxAdjacentItemScale: 0.78,
+        layout={{
+          type: 'parallax',
+          scale: 0.92,
+          offset: 75,
+          adjacentScale: 0.78,
         }}
-        scrollAnimationDuration={500}
+        animation={{ type: 'timing', duration: 500 }}
         onScrollStart={() => setIsDragging(true)}
-        onScrollEnd={() => setIsDragging(false)}
         onSnapToItem={handleSnapToItem}
         renderItem={({ item, index }) => (
           <View style={styles.slide}>
