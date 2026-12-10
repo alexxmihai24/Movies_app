@@ -1,7 +1,7 @@
 {
   "expo": {
-    "name": "Movies_APP",
-    "slug": "Movies_APP",
+    "name": "MoviesApp",
+    "slug": "movies-app",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
@@ -10,15 +10,24 @@
       "supportsTablet": true
     },
     "android": {
+      "package": "com.nutrialex.moviesapp",
       "adaptiveIcon": {
-        "backgroundColor": "#E6F4FE",
-        "foregroundImage": "./assets/android-icon-foreground.png",
-        "backgroundImage": "./assets/android-icon-background.png",
-        "monochromeImage": "./assets/android-icon-monochrome.png"
+        "backgroundColor": "#0F172A",
+        "foregroundImage": "./assets/android-icon-foreground.png"
       }
     },
     "web": {
       "favicon": "./assets/favicon.png"
-    }
+    },
+    "owner": "nutrialex",
+    "extra": {
+      "eas": {
+        "projectId": "e3208c16-8e59-43dc-984b-212b190360e1"
+      }
+    },
+    "plugins": [
+      "expo-font",
+      "expo-status-bar"
+    ]
   }
 }
